@@ -1,0 +1,229 @@
+> mocha specs --colors
+
+
+  Libraries Installer
+    ✔ should load the page (1430ms)
+    1) should select "request" library from the left container
+    2) should select "mocha" library from the right container
+    3) should select "express" library and move it from left to right container
+    4) should select "browserify" library and move it from left to right container
+    5) should ignore left arrow button click when "grunt" library is selected
+    6) should select "socket.io" library and move it from right to left container
+    7) should select "browserify" library and move it from right to left container
+    8) should select "browserify" library and click on "install" button
+    9) should select "async" library and move it from left to right container
+    10) should select "request" and "grunt" libraries and move them from left to right container
+    11) should ignore arrow button clicks in the wrong direction for "socket.io" and "request" libraries
+    12) should install "async", "request" and "grunt" libraries
+
+
+  1 passing (3s)
+  12 failing
+
+  1) Libraries Installer
+       should select "request" library from the left container:
+
+      AssertionError: expected [] to deeply equal [ 'request' ]
+      + expected - actual
+
+      -[]
+      +[
+      +  "request"
+      +]
+      
+      at expectSelectedLibrariesToBe (specs/simple.test.js:185:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:25:5)
+
+  2) Libraries Installer
+       should select "mocha" library from the right container:
+
+      AssertionError: expected [] to deeply equal [ 'mocha' ]
+      + expected - actual
+
+      -[]
+      +[
+      +  "mocha"
+      +]
+      
+      at expectSelectedLibrariesToBe (specs/simple.test.js:185:42)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:34:5)
+
+  3) Libraries Installer
+       should select "express" library and move it from left to right container:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ Array(4) ]
+      + expected - actual
+
+       [
+      -  "express"
+         "async"
+         "request"
+         "browserify"
+         "grunt"
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:43:5)
+
+  4) Libraries Installer
+       should select "browserify" library and move it from left to right container:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ 'async', 'request', 'grunt' ]
+      + expected - actual
+
+       [
+      -  "express"
+         "async"
+         "request"
+      -  "browserify"
+         "grunt"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:54:5)
+
+  5) Libraries Installer
+       should ignore left arrow button click when "grunt" library is selected:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ 'async', 'request', 'grunt' ]
+      + expected - actual
+
+       [
+      -  "express"
+         "async"
+         "request"
+      -  "browserify"
+         "grunt"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:65:5)
+
+  6) Libraries Installer
+       should select "socket.io" library and move it from right to left container:
+     TypeError: Cannot read properties of undefined (reading 'click')
+      at selectLibraryInTheRightList (specs/simple.test.js:195:19)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:72:5)
+
+  7) Libraries Installer
+       should select "browserify" library and move it from right to left container:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ Array(4) ]
+      + expected - actual
+
+       [
+      -  "express"
+         "async"
+         "request"
+      -  "browserify"
+         "grunt"
+      +  "socket.io"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:87:5)
+
+  8) Libraries Installer
+       should select "browserify" library and click on "install" button:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ Array(4) ]
+      + expected - actual
+
+       [
+      -  "express"
+         "async"
+         "request"
+      -  "browserify"
+         "grunt"
+      +  "socket.io"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:98:5)
+
+  9) Libraries Installer
+       should select "async" library and move it from left to right container:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ 'request', 'grunt', 'socket.io' ]
+      + expected - actual
+
+       [
+      -  "express"
+      -  "async"
+         "request"
+      -  "browserify"
+         "grunt"
+      +  "socket.io"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:109:5)
+
+  10) Libraries Installer
+       should select "request" and "grunt" libraries and move them from left to right container:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ 'socket.io' ]
+      + expected - actual
+
+       [
+      -  "express"
+      -  "async"
+      -  "request"
+      -  "browserify"
+      -  "grunt"
+      +  "socket.io"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:125:5)
+
+  11) Libraries Installer
+       should ignore arrow button clicks in the wrong direction for "socket.io" and "request" libraries:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ 'socket.io' ]
+      + expected - actual
+
+       [
+      -  "express"
+      -  "async"
+      -  "request"
+      -  "browserify"
+      -  "grunt"
+      +  "socket.io"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:141:5)
+
+  12) Libraries Installer
+       should install "async", "request" and "grunt" libraries:
+
+      AssertionError: expected [ Array(5) ] to deeply equal [ 'socket.io' ]
+      + expected - actual
+
+       [
+      -  "express"
+      -  "async"
+      -  "request"
+      -  "browserify"
+      -  "grunt"
+      +  "socket.io"
+       ]
+      
+      at expectLibrariesInTheLeftListToBe (specs/simple.test.js:171:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Context.<anonymous> (specs/simple.test.js:149:5)
+
+
+
+Live Preview
